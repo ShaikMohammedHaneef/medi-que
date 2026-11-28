@@ -44,7 +44,7 @@ function StaffLayout({
         />
 
         <main className="min-w-0 flex-1 px-3 py-4 sm:px-5 sm:py-6 lg:px-6">
-          <Outlet />
+          <Outlet context={{ role }} />
         </main>
       </div>
     </div>

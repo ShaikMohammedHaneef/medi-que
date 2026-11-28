@@ -107,7 +107,7 @@ public class ReceptionistController {
         );
     }
 
-    @GetMapping("receptionists/profile")
+    @GetMapping("receptionist/profile")
     public ResponseEntity<StaffProfileResponse> getReceptionistProfile() {
         return ResponseEntity.ok(receptionistService.getReceptionistProfile());
     }

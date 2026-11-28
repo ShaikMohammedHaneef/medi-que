@@ -84,12 +84,12 @@ public class DoctorController {
         return ResponseEntity.ok(doctorService.getAvailability());
     }
 
-    @GetMapping("doctors/profile")
+    @GetMapping("doctor/profile")
     public ResponseEntity<StaffProfileResponse> getDoctorProfile(){
         return ResponseEntity.ok(doctorService.getDoctorProfile());
     }
 
-    @PutMapping("doctors/profile")
+    @PutMapping("doctor/profile")
     public ResponseEntity<StaffProfileResponse> updateProfile(
             @RequestBody UpdateStaffProfileRequest request) {
 

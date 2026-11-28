@@ -60,7 +60,7 @@ function ProtectedRoute({ allowedRoles }) {
     );
   }
 
-  return <Outlet />;
+  return <Outlet context={{role: userRole}} />;
 }
 
 export default ProtectedRoute;

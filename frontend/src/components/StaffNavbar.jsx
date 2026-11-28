@@ -9,6 +9,7 @@ import {
   LogOut,
   Menu,
   X,
+  UserCircle,
 } from "lucide-react";
 import useTheme from "../hooks/useTheme";
 
@@ -23,15 +24,26 @@ function StaffNavbar({
   const { isDark, toggleTheme } = useTheme();
 
   const dashboardRoutes = {
-  ADMIN: "/admin/dashboard",
-  DOCTOR: "/doctor/dashboard",
-  RECEPTIONIST: "/receptionist/dashboard",
-};
+    ADMIN: "/admin/dashboard",
+    DOCTOR: "/doctor/dashboard",
+    RECEPTIONIST: "/receptionist/dashboard",
+  };
 
   function handleLogout() {
     localStorage.removeItem("token");
     setProfileOpen(false);
     navigate("/auth/login", { replace: true });
+  }
+
+  function handleProfile() {
+    const profileRoutes = {
+      ADMIN: "/admin/profile",
+      DOCTOR: "/doctor/profile",
+      RECEPTIONIST: "/receptionist/profile",
+    };
+
+    navigate(profileRoutes[role]);
+    setProfileOpen(false);
   }
 
   return (
@@ -45,7 +57,11 @@ function StaffNavbar({
       </button>
       {/* Logo and portal label */}
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-        <NavLink to={dashboardRoutes[role]} end className="flex items-center gap-2">
+        <NavLink
+          to={dashboardRoutes[role]}
+          end
+          className="flex items-center gap-2"
+        >
           <img src={logo} alt="MediQue - Admin page" className="h-12 w-auto" />
         </NavLink>
 
@@ -102,14 +118,22 @@ function StaffNavbar({
               </div>
               <button
                 type="button"
-                onClick={()=>{
+                onClick={() => {
                   toggleTheme();
-                  setProfileOpen(false)
+                  setProfileOpen(false);
                 }}
                 className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#657386] transition-colors hover:bg-[#F3F4F6] dark:text-[#AAB4C2] dark:hover:bg-[#273548] lg:hidden"
               >
                 {isDark ? <Sun size={17} /> : <Moon size={17} />}
                 {isDark ? "Light Mode" : "Dark Mode"}
+              </button>
+              <button
+                type="button"
+                onClick={handleProfile}
+                className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#657386] transition-colors hover:bg-[#F3F4F6] dark:text-[#AAB4C2] dark:hover:bg-[#273548]"
+              >
+                <UserRound size={17} />
+                My Profile
               </button>
 
               <button

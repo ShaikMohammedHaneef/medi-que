@@ -22,6 +22,7 @@ import AdminReceptionists from "./pages/admin/AdminReceptionists.jsx";
 import DoctorLiveQueue from "./pages/doctor/DoctorLiveQueue.jsx";
 import ReceptionistLiveQueue from "./pages/receptionist/ReceptionistLiveQueue.jsx";
 import ReceptionistQueueManagement from "./pages/receptionist/ReceptionistQueueManagement.jsx";
+import MyProfile from "./pages/shared/MyProfile.jsx";
 
 function App() {
   return (
@@ -52,6 +53,7 @@ function App() {
           <Route path="departments" element={<AdminDepartments />} />
           <Route path="doctors" element={<AdminDoctors />} />
           <Route path="receptionists" element={<AdminReceptionists />} />
+          <Route path="profile" element={<MyProfile />} />
         </Route>
       </Route>
       {/* DOCTOR dashboards */}
@@ -70,6 +72,7 @@ function App() {
         >
           <Route path="dashboard" element={<DoctorDashboard />} />
           <Route path="queue" element={<DoctorLiveQueue />} />
+          <Route path="profile" element={<MyProfile />} />
         </Route>
       </Route>
       {/* RECEPTIONIST dashboards */}
@@ -90,6 +93,7 @@ function App() {
           <Route path="dashboard" element={<ReceptionistDashboard />} />
           <Route path="live-queue" element={<ReceptionistLiveQueue />} />
           <Route path="queue" element={<ReceptionistQueueManagement />} />
+          <Route path="profile" element={<MyProfile />} />
         </Route>
       </Route>
     </Routes>
