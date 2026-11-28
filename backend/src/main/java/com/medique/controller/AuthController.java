@@ -1,5 +1,6 @@
 package com.medique.controller;
 
+import com.medique.dto.request.ChangePasswordRequest;
 import com.medique.dto.request.LoginRequest;
 import com.medique.dto.response.AuthenticationResponse;
 import com.medique.dto.response.CurrentUserResponse;
@@ -27,5 +28,11 @@ public class AuthController {
     public ResponseEntity<CurrentUserResponse> getCurrentUser(
             Authentication authentication) {
         return ResponseEntity.ok(authService.getCurrentUser(authentication));
+    }
+
+    @PatchMapping("/change-password")
+    public ResponseEntity<Void> changePassword(@RequestBody ChangePasswordRequest request) {
+        authService.changePassword(request);
+        return ResponseEntity.noContent().build();
     }
 }

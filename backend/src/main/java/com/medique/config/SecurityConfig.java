@@ -96,6 +96,7 @@ public class  SecurityConfig {
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/me").authenticated()
+                        .requestMatchers("/api/auth/change-password").authenticated()
                         .requestMatchers("/api/departments/**").permitAll()
                         .requestMatchers("/api/patients/**").permitAll()
 
