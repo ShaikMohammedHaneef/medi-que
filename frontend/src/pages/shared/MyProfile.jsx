@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router";
-import { getProfile, updateProfile } from "../../api/profileService";
+import {
+  getProfile,
+  updateProfile,
+  changePassword,
+} from "../../api/profileService";
+import PasswordInput from "../../components/PasswordInput";
 
 export default function MyProfile() {
   const { role } = useOutletContext();
@@ -17,6 +22,17 @@ export default function MyProfile() {
   });
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState("");
+
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmNewPassword: "",
+  });
+
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState("");
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
 
   useEffect(() => {
     async function fetchProfile() {
@@ -65,6 +81,39 @@ export default function MyProfile() {
       setError(error.response?.data?.message || "Failed to update profile.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  function handlePasswordChange(e) {
+    setPasswordData({
+      ...passwordData,
+      [e.target.name]: e.target.value,
+    });
+  }
+
+  async function handleChangePassword(e) {
+    e.preventDefault();
+
+    try {
+      setChangingPassword(true);
+      setPasswordError("");
+      setPasswordSuccess("");
+
+      await changePassword(passwordData);
+
+      setPasswordData({
+        currentPassword: "",
+        newPassword: "",
+        confirmNewPassword: "",
+      });
+
+      setPasswordSuccess("Password changed successfully.");
+    } catch (error) {
+      setPasswordError(
+        error.response?.data?.message || "Failed to change password.",
+      );
+    } finally {
+      setChangingPassword(false);
     }
   }
 
@@ -189,6 +238,95 @@ export default function MyProfile() {
             </div>
           )}
         </form>
+      </div>
+
+      <div className="rounded-xl border border-[#DAE0E7] bg-white p-5 dark:border-[#374151] dark:bg-[#1F2937]">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-[#1D2530] dark:text-white">
+              Change Password
+            </h2>
+            <p className="mt-1 text-sm text-[#657386] dark:text-[#AAB4C2]">
+              Update your password to keep your account secure.
+            </p>
+          </div>
+
+          {!showPasswordForm && (
+            <button
+              type="button"
+              onClick={() => {
+                setPasswordError("");
+                setPasswordSuccess("");
+                setShowPasswordForm(true);
+              }}
+              className="rounded-lg bg-[#0B81B7] px-4 py-2 text-sm font-medium text-white hover:bg-[#096B98]"
+            >
+              Change Password
+            </button>
+          )}
+        </div>
+
+        {showPasswordForm && (
+          <form
+            onSubmit={handleChangePassword}
+            className="mt-6 max-w-xl space-y-5"
+          >
+            <PasswordInput
+              label="Current Password"
+              name="currentPassword"
+              value={passwordData.currentPassword}
+              onChange={handlePasswordChange}
+            />
+
+            <PasswordInput
+              label="New Password"
+              name="newPassword"
+              value={passwordData.newPassword}
+              onChange={handlePasswordChange}
+            />
+
+            <PasswordInput
+              label="Confirm New Password"
+              name="confirmNewPassword"
+              value={passwordData.confirmNewPassword}
+              onChange={handlePasswordChange}
+            />
+
+            {passwordError && (
+              <p className="text-sm text-red-500">{passwordError}</p>
+            )}
+
+            {passwordSuccess && (
+              <p className="text-sm text-green-600">{passwordSuccess}</p>
+            )}
+
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPasswordForm(false);
+                  setPasswordError("");
+                  setPasswordData({
+                    currentPassword: "",
+                    newPassword: "",
+                    confirmNewPassword: "",
+                  });
+                }}
+                className="rounded-lg border border-[#DAE0E7] px-4 py-2 text-sm font-medium text-[#657386] dark:border-[#4B5563] dark:text-[#AAB4C2]"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                disabled={changingPassword}
+                className="rounded-lg bg-[#0B81B7] px-4 py-2 text-sm font-medium text-white hover:bg-[#096B98] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {changingPassword ? "Changing..." : "Save Password"}
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );

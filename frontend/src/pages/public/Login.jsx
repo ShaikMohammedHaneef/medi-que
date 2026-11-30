@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import axiosInstance from "../../api/axiosInstance.js";
 import { useNavigate } from "react-router";
+import PasswordInput from "../../components/PasswordInput.jsx";
 
 export default function Login() {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -113,27 +113,14 @@ export default function Login() {
             </label>
 
             <div className="relative">
-              <input
-                id="password"
+              <PasswordInput
+                label="Password"
                 name="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="Enter your password"
-                required
-                className="h-11 w-full rounded-lg border border-[#DAE0E7] bg-white px-3 pr-12 text-sm text-[#1D2530] outline-none focus:border-[#0B81B7] focus:ring-2 focus:ring-[#0B81B7]/20 dark:border-[#374151] dark:bg-[#111827] dark:text-[#F3F4F6]"
+                autoComplete="current-password"
               />
-
-              <button
-                type="button"
-                onClick={() => setShowPassword((previous) => !previous)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                aria-pressed={showPassword}
-                className="absolute inset-y-0 right-3 flex items-center text-slate-500 hover:text-[#0B81B7] dark:text-slate-400"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
             </div>
           </div>
 
