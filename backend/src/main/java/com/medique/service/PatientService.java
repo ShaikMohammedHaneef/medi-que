@@ -88,6 +88,8 @@ public class PatientService {
 
         QueueToken savedQueueToken = queueTokenService.createQueueToken(patient, doctor);
 
+        queueTokenService.publishQueueUpdates(doctor.getDoctorId(), doctor.getDoctorCode());
+
         return TokenBookingResponse.builder()
                 .patientId(patient.getPatientId())
                 .doctorId(doctor.getDoctorId())

@@ -185,7 +185,6 @@ public class DoctorService {
         if (currentToken != null)
             throw new QueueOperationException("Complete the current consultation before calling the next patient");
 
-
         QueueToken nextQueueToken = queueTokenRepository.findNextToken(doctor.getDoctorId(), LocalDate.now(), QueueStatus.WAITING)
                 .orElseThrow(() -> new QueueTokenNotFoundException("No queue token not found with waiting status"));
 
